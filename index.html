@@ -123,15 +123,19 @@ svg .lbl{font:600 5px Inter,sans-serif;fill:var(--mute)}
 #dots .v.sel .ring{display:block;animation:pulse 1.8s ease-out infinite}
 #dots .v.sel .d{fill:#f3a52b}
 @keyframes pulse{0%{r:9}70%{r:20;opacity:.2}100%{r:20;opacity:0}}
-.tip{position:absolute;z-index:2;pointer-events:none;display:flex;align-items:center;transform:translate(14px,-50%)}
-.tip::before{content:"";width:34px;height:1.5px;background:#f3a52b;flex:none}
-.tip.left{transform:translate(calc(-100% - 14px),-50%);flex-direction:row-reverse}
-.tipcard{pointer-events:auto;background:rgba(16,12,9,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(243,165,43,.7);border-radius:6px;padding:10px 14px;display:grid;grid-template-columns:auto auto;gap:2px 14px;align-items:center;white-space:nowrap;color:#fff}
+.tip{position:absolute;z-index:2;left:0;top:0;display:none}
+.tip.open{display:block;animation:tipin .18s ease-out}
+@keyframes tipin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.tipcard{position:relative;box-sizing:border-box;width:330px;cursor:pointer;background:rgba(16,12,9,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(243,165,43,.8);border-radius:8px;padding:12px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;white-space:nowrap;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.tipcard:hover{border-color:#f3a52b}
+.tclose{position:absolute;right:4px;top:4px;width:34px;height:34px;border:0;background:transparent;color:#d8cbb9;font:400 22px/1 Inter,sans-serif;cursor:pointer;border-radius:50%}
+.tclose:hover{color:#fff;background:rgba(255,255,255,.12)}
+#dots .v.hov .d{r:8}
 .tipcard .n{grid-row:1/3;font:400 40px Marcellus,serif;line-height:1;padding-right:14px;border-right:1px solid rgba(255,255,255,.25)}
 .tipcard .n small{display:block;font:600 11px Inter,sans-serif;color:#d8cbb9;margin-bottom:2px}
 .tipcard b{font:400 19px Marcellus,serif}
 .tipcard span{font-size:13px;color:#e6d9c8}
-.tipcard em{grid-column:2;font-style:normal;font-size:12px;font-weight:700;padding:3px 8px;border-radius:3px;justify-self:start;margin-top:4px}
+.tipcard em{grid-column:2;font-style:normal;font-size:12px;font-weight:700;padding:4px 8px;border-radius:3px;justify-self:stretch;text-align:center;margin-top:5px}
 .tipcard em.s-dispo{background:var(--ok);color:#fff}.tipcard em.s-reserve{background:var(--warn);color:#2a1d00}.tipcard em.s-vendu{background:#8e8a85;color:#fff}
 .exfoot{padding:12px max(5vw,16px) 16px}
 .exfoot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:center}
@@ -141,10 +145,10 @@ svg .lbl{font:600 5px Inter,sans-serif;fill:var(--mute)}
 .band .kpis{border-top:0;margin:0 0 34px;color:var(--ink)}
 .band .kpis div{border-top:2px solid var(--or);padding-top:12px}
 .band .kpis small{color:var(--mute)}
-@media(max-width:760px){.scenein{width:auto;height:58svh;min-height:330px;max-width:none}.tip,.tip.left{transform:translate(-50%,calc(-100% - 16px));flex-direction:column}.tip.low,.tip.left.low{transform:translate(-50%,16px);flex-direction:column-reverse}.tip::before{width:1.5px;height:0}.tipcard{padding:8px 10px}.tipcard .n{font-size:30px}.tipcard b{font-size:16px}.exhead p{font-size:15px}}
+@media(max-width:760px){.scenein{width:auto;height:58svh;min-height:330px;max-width:none}.tipcard{width:292px;padding:10px 12px}.tipcard em{font-size:10.5px;padding:4px 4px}.tipcard .n{font-size:30px}.tipcard b{font-size:16px}.exhead p{font-size:15px}}
 .swipe{display:none}
 @media(max-width:760px){.swipe{display:inline}}
-@media(prefers-reduced-motion:reduce){#dots .v.sel .ring{animation:none}}
+@media(prefers-reduced-motion:reduce){#dots .v.sel .ring{animation:none}.tip.open{animation:none}}
 
 .tour{position:fixed;inset:0;z-index:50;background:#000;color:#fff}
 .tour[hidden]{display:none}
@@ -180,9 +184,7 @@ svg .lbl{font:600 5px Inter,sans-serif;fill:var(--mute)}
 @keyframes tdot{0%{box-shadow:0 0 0 0 rgba(243,165,43,.7)}100%{box-shadow:0 0 0 14px rgba(243,165,43,0)}}
 @media(max-width:760px){.tplan{display:none}}
 .tbar{position:absolute;left:0;bottom:0;height:3px;background:var(--or);width:0}
-button.tipcard{font:inherit;text-align:left;cursor:pointer}
-button.tipcard:hover{border-color:#f3a52b;background:rgba(16,12,9,.96)}
-.tipcard .go{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.2);font-size:13px;font-weight:600;color:#f3a52b}
+.tipcard .go{grid-column:1/-1;margin-top:10px;padding:9px 0 0;border:0;border-top:1px solid rgba(255,255,255,.2);background:transparent;text-align:left;font:600 14px Inter,sans-serif;color:#f3a52b;cursor:pointer}
 @media(max-width:600px){.ttop b{font-size:22px}.ttop .btn{padding:0 14px;min-height:40px;font-size:14px}.tcard p{display:none}}
 @media(prefers-reduced-motion:reduce){.thint i::after{animation:none}.tcard,.tend{transition:none}}
 .sand{background:var(--sandbg)}
@@ -239,7 +241,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);paddin
 
 <header class="explore" id="villas">
   <div class="exhead"><div class="wrap">
-    <div><h1>Résidence Dahlias II</h1><p>86 villas R+2 avec piscine privée à Belgaïd, Oran. Touchez une villa pour voir sa disponibilité, puis visitez-la en vidéo.</p></div>
+    <div><h1>Résidence Dahlias II</h1><p>86 villas R+2 avec piscine privée à Belgaïd, Oran. Touchez une villa pour afficher sa fiche et sa disponibilité, puis visitez-la en vidéo.</p></div>
     <div class="tools">
       <button class="chip" data-f="all" aria-pressed="true">Toutes</button>
       <button class="chip" data-f="dispo" aria-pressed="false">Disponibles</button>
@@ -427,12 +429,21 @@ function draw(){
   const c=t=>villas.filter(v=>v.status===t).length;
   $('nDispo').textContent=c('dispo');$('nRes').textContent=c('reserve');$('nVendu').textContent=c('vendu');
 }
+let tipOpen=false;
 function tip(){
   const v=sel,t=$('tip');
-  t.style.left=(v.x/1584*100)+'%';t.style.top=(v.y/672*100)+'%';
-  t.classList.toggle('left',v.x>900);t.classList.toggle('low',v.y<210);
-  t.innerHTML=`<button class="tipcard" type="button" aria-label="Visiter la villa ${String(v.id).padStart(2,'0')}"><div class="n"><small>VILLA</small>${String(v.id).padStart(2,'0')}</div><b>Dahlias II · R+2</b><span>4 ch. · 374 m² · piscine privée</span><em class="s-${v.status}">${ST[v.status].toUpperCase()}${v.status==='vendu'?'':' · PRIX SUR DEMANDE'}</em><span class="go">Visiter la villa &#9654;</span></button>`;
+  t.classList.toggle('open',tipOpen);
+  if(!tipOpen){t.innerHTML='';return}
+  const id=String(v.id).padStart(2,'0');
+  t.innerHTML=`<div class="tipcard" role="group" aria-label="Villa ${id}"><button class="tclose" type="button" aria-label="Fermer la fiche">&times;</button><div class="n"><small>VILLA</small>${id}</div><b>Dahlias II · R+2</b><span>4 ch. · 374 m² · piscine privée</span><em class="s-${v.status}">${ST[v.status].toUpperCase()}${v.status==='vendu'?'':' · PRIX SUR DEMANDE'}</em><button class="go tgo" type="button">Visiter la villa &#9654;</button></div>`;
+  const W=$('scenein').offsetWidth,H=$('scenein').offsetHeight,cw=t.offsetWidth,ch=t.offsetHeight,px=v.x/1584*W,py=v.y/672*H;
+  const cl=(n,a,b)=>Math.max(a,Math.min(b,n));
+  let left,top;
+  if(innerWidth>760){left=(px+20+cw<W-8&&v.x<=900)?px+20:px-20-cw;if(left<8)left=px+20;top=cl(py-ch/2,8,H-ch-8)}
+  else{left=cl(px-cw/2,8,W-cw-8);top=py-ch-18;if(top<8)top=py+18}
+  t.style.left=left+'px';t.style.top=top+'px';
 }
+function closeTip(){if(!tipOpen)return;tipOpen=false;tip();marks()}
 const nn=id=>String(id).padStart(2,'0');
 const match=v=>filt==='all'||(filt==='dispo'?v.status==='dispo':v.bord);
 function panel(){
@@ -451,23 +462,27 @@ function cells(){
   $('cells').innerHTML=villas.map(v=>`<button class="cell s-${v.status}" data-id="${v.id}" aria-label="Villa ${nn(v.id)}, ${ST[v.status]}">${nn(v.id)}</button>`).join('');
 }
 function marks(){
-  for(const g of $('dots').querySelectorAll('.v')){const v=byId(+g.dataset.id);g.classList.toggle('sel',v===sel);g.classList.toggle('dim',!match(v))}
+  for(const g of $('dots').querySelectorAll('.v')){const v=byId(+g.dataset.id);g.classList.toggle('sel',tipOpen&&v===sel);g.classList.toggle('dim',!match(v))}
   for(const b of $('cells').querySelectorAll('.cell')){const v=byId(+b.dataset.id);b.classList.toggle('on',v===sel);b.classList.toggle('dim',!match(v))}
 }
 function center(){const sc=$('scene'),w=$('scenein').offsetWidth;if(sc.scrollWidth>sc.clientWidth+4)sc.scrollTo({left:sel.x/1584*w-sc.clientWidth/2,behavior:'smooth'})}
-function pick(id,scroll){const v=byId(id);if(!v)return;if(v!==sel){sel=v;panel();marks()}if(scroll){$('scene').scrollIntoView({block:'center',behavior:'smooth'});center()}}
+function pick(id,scroll){const v=byId(id);if(!v)return;sel=v;tipOpen=true;panel();marks();if(scroll){$('scene').scrollIntoView({block:'center',behavior:'smooth'});center()}}
 draw();cells();panel();marks();setTimeout(center,300);
 $('choix').innerHTML=villas.filter(v=>v.status!=='vendu').map(v=>`<option value="${v.id}">Villa ${nn(v.id)}</option>`).join('')+'<option value="0">Je ne sais pas encore</option>';
 const map=$('map');
 const near=e=>{const r=map.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*1584,y=(e.clientY-r.top)/r.height*672;let best=null,bd=46*46;for(const v of villas){const d=(v.x-x)**2+(v.y-y)**2;if(d<bd){bd=d;best=v}}return best};
-map.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const v=near(e);if(v)pick(v.id)});
-map.addEventListener('click',e=>{const v=near(e);if(!v)return;if(v===sel)openTour();else pick(v.id)});
-$('tip').addEventListener('click',e=>{if(e.target.closest('.tipcard'))openTour()});
+let hov=null;
+map.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const v=near(e);if(v===hov)return;const q=id=>$('dots').querySelector('.v[data-id="'+id+'"]');if(hov)q(hov.id).classList.remove('hov');hov=v;if(v)q(v.id).classList.add('hov')});
+map.addEventListener('click',e=>{const v=near(e);if(v)pick(v.id);else closeTip()});
+$('tip').addEventListener('click',e=>{if(e.target.closest('.tclose'))closeTip();else if(e.target.closest('.tipcard'))openTour()});
+addEventListener('resize',()=>tip());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tour').hidden)closeTip()});
 $('cells').addEventListener('click',e=>{const b=e.target.closest('.cell');if(b)pick(+b.dataset.id,true)});
 $('find').addEventListener('submit',e=>{e.preventDefault();const n=parseInt($('q').value,10);if(n>=1&&n<=86){pick(n,true);$('q').value=''}else{$('q').value='';$('q').placeholder='01 à 86'}});
 for(const ch of document.querySelectorAll('.chip[data-f]'))ch.addEventListener('click',()=>{
-  filt=ch.dataset.f;for(const c of document.querySelectorAll('.chip[data-f]'))c.setAttribute('aria-pressed',String(c===ch));
+  filt=ch.dataset.f;tipOpen=false;for(const c of document.querySelectorAll('.chip[data-f]'))c.setAttribute('aria-pressed',String(c===ch));
   if(!match(sel)){const f=villas.find(match);if(f){sel=f;panel()}}
+  tip();
   marks();
 });
 const CH=[
