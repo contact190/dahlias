@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Résidence Dahlias II à Belgaïd, Oran : 86 villas R+2 avec piscine privée. Choisissez votre villa sur la vue aérienne et visitez-la en vidéo.">
+<meta name="theme-color" content="#17110c">
+<meta property="og:title" content="Résidence Dahlias II · Belgaïd, Oran">
+<meta property="og:description" content="86 villas R+2 avec piscine privée. Choisissez votre villa et visitez-la en ligne.">
+<meta property="og:image" content="https://contact190.github.io/dahlias/img/og.jpg">
+<meta property="og:url" content="https://contact190.github.io/dahlias/">
+<meta property="og:type" content="website">
+<title>Résidence Dahlias II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : promotion immobilière haut de gamme, chaleureuse et calme
+   IDEA la plaquette Dahlias II devenue maquette de bureau de vente : plan de masse réel des 86 villas à survoler
+   PICTURE rendu au coucher du soleil en ouverture, puis plan isométrique fidèle au plan de masse (6 rangées, n° 01 à 86)
+   COLOUR blanc, orange Benammar, sable des façades, anthracite ; vert disponible, ambre réservé, gris vendu
+   TYPE Marcellus (lettrage classique de la plaquette) + Inter
+   LAYOUT portable : plan à gauche, fiche villa à droite ; téléphone : plan, fiche, grille de numéros */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14110e);--ink:light-dark(#2a2520,#f3ede4);--mute:light-dark(#6d645a,#b3a898);--line:light-dark(#ece4d8,#2e2822);
+--card:light-dark(#ffffff,#1c1814);--sandbg:light-dark(#faf4ea,#1a1612);--or:#f3a52b;--orInk:#2a1c05;--orDeep:light-dark(#c97c0c,#f6b54a);
+--asph:light-dark(#cfc6b8,#3a342d);--lot:light-dark(#f4ede2,#2a251f);--grass:light-dark(#9cbf73,#3f6438);--grass2:light-dark(#b7d692,#55804a);
+--wall:light-dark(#f3e7d3,#d9c9b0);--wallR:light-dark(#d7c3a3,#a8957a);--wallF:light-dark(#e6d5ba,#c0ab8c);--win:light-dark(#3a332c,#2a241f);--pool:#57b6dc;--park:light-dark(#9e968b,#57504a);
+--roof:light-dark(#efe5d4,#cdbfa8);--ok:light-dark(#2f9e62,#3fbf7a);--warn:light-dark(#e0a01a,#f0b43a);--sold:light-dark(#8e8a85,#5f5a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,76px)}
+h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:22px}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:10px 0 0}
+nav{position:sticky;top:0;z-index:6;background:#17110c;color:#fff;border-bottom:1px solid rgba(255,255,255,.12);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{margin-right:auto;line-height:1.1;text-decoration:none;display:block}
+.logo img{height:22px;width:auto;display:block}
+.logo b{font:400 24px Marcellus,serif;display:block}
+.logo small{color:#d8cbb9;font-size:11px;letter-spacing:.14em;display:block;margin-top:5px}
+nav .links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--or)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:0;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.or{background:var(--or);color:var(--orInk)}
+.btn.wh{background:#fff;color:#2a2520}
+.btn.ln{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible,.chip:focus-visible,.cell:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orDeep);outline-offset:2px}
+.hero{position:relative;color:#fff;min-height:min(86svh,760px);display:grid;align-items:end;background:#3b2a1c url(img/coucher.jpg) center 62%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.05) 30%,rgba(20,12,6,.72))}
+.hero .wrap{position:relative;width:100%}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:14px 0 22px;opacity:.95}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px;border-top:1px solid rgba(255,255,255,.4)}
+.kpis div{padding:16px 16px 0 0}
+.kpis b{display:block;font:400 clamp(28px,3vw,40px) Marcellus,serif}
+.kpis small{opacity:.85;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.pickhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 30px;margin-bottom:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.find{display:flex;gap:6px;align-items:center}
+.find input{width:110px}
+input,select{font:16px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:30px;align-items:start}
+.stage .cells{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
+.stage .cells{margin-top:0}
+.fig{position:relative;min-height:520px;border-radius:20px;background:var(--sandbg);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.aerial{min-height:0;aspect-ratio:766/755;align-self:start;background:#3a3631}
+.aerial img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aerial .compass{left:auto;right:12px;top:auto;bottom:10px;background:rgba(255,255,255,.85);color:#2a2520;padding:2px 8px;border-radius:6px}
+.compass{position:absolute;left:14px;top:12px;font-size:13px;color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.panel .num{font:400 46px Marcellus,serif;line-height:1}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;margin:0;font-size:15px}
+.panel dt{color:var(--mute)}
+.panel dd{margin:0;text-align:right}
+.price{font:600 20px Inter,sans-serif}
+.badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
+.b-dispo{background:var(--ok)}.b-reserve{background:var(--warn);color:#2a1d00}.b-vendu{background:var(--sold)}
+.actions{display:grid;gap:8px;margin-top:auto}
+.note{font-size:13px;color:var(--mute)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg .asph{fill:var(--asph)}svg .lot{fill:var(--lot)}svg .gr{fill:var(--grass)}svg .gr2{fill:var(--grass2)}svg .pool{fill:var(--pool)}svg .park{fill:var(--park)}
+svg .wf{fill:var(--wallF)}svg .wr{fill:var(--wallR)}svg .win{fill:var(--win)}svg .rf{fill:var(--roof)}svg .trunk{fill:#7a5a3a}
+svg .v{cursor:pointer;transition:opacity .2s}
+svg .v .rf{stroke:rgba(0,0,0,.18);stroke-width:.15}
+svg.tint .v.s-dispo .rf{fill:var(--ok)}svg.tint .v.s-reserve .rf{fill:var(--warn)}svg.tint .v.s-vendu .rf{fill:var(--sold)}
+svg .v.sel .rf{fill:#2a2520;stroke:#ffffff;stroke-width:.9}
+svg .lbl{font:600 5px Inter,sans-serif;fill:var(--mute)}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:22px}
+.cell{min-height:44px;border-radius:10px;border:0;font:600 14px Inter,sans-serif;cursor:pointer;color:#fff;font-variant-numeric:tabular-nums}
+.cell.s-dispo{background:var(--ok)}.cell.s-reserve{background:var(--warn);color:#2a1d00}.cell.s-vendu{background:var(--sold)}
+.cell.dim{opacity:.25}
+.cell.on{outline:3px solid var(--or);outline-offset:2px}
+
+.explore{background:#17110c;color:#fff}
+.exhead{padding:22px max(5vw,16px) 16px}
+.exhead .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 30px}
+.exhead h1{font-size:clamp(34px,4.6vw,60px)}
+.exhead p{margin:8px 0 0;max-width:54ch;color:#e6d9c8}
+.explore .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.explore .chip[aria-pressed=true]{background:#fff;color:#17110c;border-color:#fff}
+.explore input{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
+.explore input::placeholder{color:#d8cbb9}
+.scene{overflow-x:auto;background:#0f0b08}
+.scenein{position:relative;width:100%;max-width:1700px;margin:0 auto;aspect-ratio:1584/672}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-x pan-y}
+#dots circle.d{stroke:#fff;stroke-width:1.5;opacity:.95}
+#dots .v.s-dispo .d{fill:var(--ok)}#dots .v.s-reserve .d{fill:var(--warn)}#dots .v.s-vendu .d{fill:#8e8a85}
+#dots .v.dim{opacity:.15}
+#dots .ring{fill:rgba(243,165,43,.35);stroke:#f3a52b;stroke-width:2.5;display:none}
+#dots .v.sel .ring{display:block;animation:pulse 1.8s ease-out infinite}
+#dots .v.sel .d{fill:#f3a52b}
+@keyframes pulse{0%{r:9}70%{r:20;opacity:.2}100%{r:20;opacity:0}}
+.tip{position:absolute;z-index:2;pointer-events:none;display:flex;align-items:center;transform:translate(14px,-50%)}
+.tip::before{content:"";width:34px;height:1.5px;background:#f3a52b;flex:none}
+.tip.left{transform:translate(calc(-100% - 14px),-50%);flex-direction:row-reverse}
+.tipcard{pointer-events:auto;background:rgba(16,12,9,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(243,165,43,.7);border-radius:6px;padding:10px 14px;display:grid;grid-template-columns:auto auto;gap:2px 14px;align-items:center;white-space:nowrap;color:#fff}
+.tipcard .n{grid-row:1/3;font:400 40px Marcellus,serif;line-height:1;padding-right:14px;border-right:1px solid rgba(255,255,255,.25)}
+.tipcard .n small{display:block;font:600 11px Inter,sans-serif;color:#d8cbb9;margin-bottom:2px}
+.tipcard b{font:400 19px Marcellus,serif}
+.tipcard span{font-size:13px;color:#e6d9c8}
+.tipcard em{grid-column:2;font-style:normal;font-size:12px;font-weight:700;padding:3px 8px;border-radius:3px;justify-self:start;margin-top:4px}
+.tipcard em.s-dispo{background:var(--ok);color:#fff}.tipcard em.s-reserve{background:var(--warn);color:#2a1d00}.tipcard em.s-vendu{background:#8e8a85;color:#fff}
+.exfoot{padding:12px max(5vw,16px) 16px}
+.exfoot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:center}
+.explore .legend{margin:0;color:#e6d9c8;font-size:14px}
+.explore .legend b{color:#fff}
+.explore .note{color:#b9ab98}
+.band .kpis{border-top:0;margin:0 0 34px;color:var(--ink)}
+.band .kpis div{border-top:2px solid var(--or);padding-top:12px}
+.band .kpis small{color:var(--mute)}
+@media(max-width:760px){.scenein{width:auto;height:58svh;min-height:330px;max-width:none}.tip,.tip.left{transform:translate(-50%,calc(-100% - 16px));flex-direction:column}.tip.low,.tip.left.low{transform:translate(-50%,16px);flex-direction:column-reverse}.tip::before{width:1.5px;height:0}.tipcard{padding:8px 10px}.tipcard .n{font-size:30px}.tipcard b{font-size:16px}.exhead p{font-size:15px}}
+.swipe{display:none}
+@media(max-width:760px){.swipe{display:inline}}
+@media(prefers-reduced-motion:reduce){#dots .v.sel .ring{animation:none}}
+
+.tour{position:fixed;inset:0;z-index:50;background:#000;color:#fff}
+.tour[hidden]{display:none}
+.tscroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain}
+.tlen{height:1800%}
+.tstage{position:sticky;top:0;height:5.555556%;overflow:hidden}
+.tstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 24%,rgba(0,0,0,0) 55%,rgba(0,0,0,.7) 100%);pointer-events:none}
+.ttop{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px)}
+.ttop small{display:block;font-size:12px;color:#e6d9c8}
+.ttop b{font:400 28px Marcellus,serif;line-height:1}
+.btn.gl{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.thint{position:absolute;left:0;right:0;top:42%;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;transition:opacity .4s;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.thint i{width:24px;height:38px;border:1.5px solid #fff;border-radius:13px;position:relative}
+.thint i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(11px)}}
+.tcard,.tend{position:absolute;left:max(4vw,16px);bottom:clamp(24px,6%,60px);width:min(400px,calc(100% - 32px));background:rgba(20,15,11,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:18px 20px;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s;pointer-events:none}
+.tcard.on,.tend.on{opacity:1;transform:none;pointer-events:auto}
+.tcard small{color:var(--or);font-weight:600;font-size:13px}
+.tcard h3,.tend h3{font-size:clamp(26px,3vw,34px);margin:4px 0 8px}
+.tcard p,.tend p{margin:0 0 12px;color:#eadfd0;font-size:15px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchips span{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}
+.tend{width:min(560px,calc(100% - 32px))}
+.tend .tnote{font-size:12px;color:#c9bcab;margin:12px 0 0}
+
+.tplan{position:absolute;right:max(4vw,16px);bottom:clamp(24px,6%,60px);width:min(300px,30vw);background:rgba(255,255,255,.94);border-radius:14px;padding:10px 12px 12px;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s;pointer-events:none;color:#2a2520}
+.tplan.on{opacity:1;transform:none}
+.tplan small{display:block;font:600 12px Inter,sans-serif;letter-spacing:.06em;margin-bottom:6px}
+.tpimg{position:relative}
+.tpimg img{width:100%;height:auto;display:block;border-radius:6px}
+.tpimg i{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--or);border:2.5px solid #fff;box-shadow:0 0 0 0 rgba(243,165,43,.7);animation:tdot 1.6s infinite;transition:left .5s,top .5s}
+@keyframes tdot{0%{box-shadow:0 0 0 0 rgba(243,165,43,.7)}100%{box-shadow:0 0 0 14px rgba(243,165,43,0)}}
+@media(max-width:760px){.tplan{display:none}}
+.tbar{position:absolute;left:0;bottom:0;height:3px;background:var(--or);width:0}
+button.tipcard{font:inherit;text-align:left;cursor:pointer}
+button.tipcard:hover{border-color:#f3a52b;background:rgba(16,12,9,.96)}
+.tipcard .go{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.2);font-size:13px;font-weight:600;color:#f3a52b}
+@media(max-width:600px){.ttop b{font-size:22px}.ttop .btn{padding:0 14px;min-height:40px;font-size:14px}.tcard p{display:none}}
+@media(prefers-reduced-motion:reduce){.thint i::after{animation:none}.tcard,.tend{transition:none}}
+.sand{background:var(--sandbg)}
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start;margin-top:24px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--or);border-color:var(--or);color:var(--orInk)}
+.planimg{background:#fff;border-radius:20px;padding:18px;display:flex;justify-content:center}
+.planimg img{max-height:640px;width:auto}
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:18px 0 0;padding:0;list-style:none}
+.rooms li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:7px 0}
+.rooms span:last-child{white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:26px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:1.5px solid var(--line);padding:8px}
+td{padding:10px 8px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;border-bottom:0}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:22px}
+.gal figure{flex:0 0 min(78vw,760px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.galnav{display:flex;gap:8px}
+.amen{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:24px}
+.amen div{border-top:3px solid var(--or);padding-top:12px}
+.amen b{display:block;font:400 21px Marcellus,serif;margin-bottom:4px}
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.dist{list-style:none;margin:0;padding:0}
+.dist li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 0}
+.dist b{font:400 30px Marcellus,serif;white-space:nowrap}
+.loc img{border-radius:20px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+#out{display:none;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+footer{background:#17110c;color:#e6d9c8;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+footer img{width:220px;height:auto}
+footer h4{font:600 13px Inter,sans-serif;letter-spacing:.08em;color:#fff;margin:0 0 10px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer a:hover{color:var(--or)}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;font-size:12px;color:#b9ab98}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}.plans,.loc,.contact{grid-template-columns:minmax(0,1fr)}.amen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;gap:10px}nav .btn{min-height:40px;padding:0 14px;font-size:14px}.logo img{height:19px}.logo small{font-size:9px}.aerial .compass{display:none}nav .links{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:0}.rooms{grid-template-columns:minmax(0,1fr)}.hero{min-height:620px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}svg .v{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#villas" aria-label="Résidence Dahlias II, accueil"><img src="img/logo-mot.png" alt="Dahlias II"><small>BY BENAMMAR PROMOTION</small></a>
+  <div class="links"><a href="#villas">Villas</a><a href="#" id="navTour">Visite vidéo</a><a href="#plans">Plans</a><a href="#galerie">Galerie</a><a href="#emplacement">Emplacement</a><a href="#contact">Contact</a></div>
+  <a class="btn or" href="#contact">Réserver une visite</a>
+</div></nav>
+
+<header class="explore" id="villas">
+  <div class="exhead"><div class="wrap">
+    <div><h1>Résidence Dahlias II</h1><p>86 villas R+2 avec piscine privée à Belgaïd, Oran. Touchez une villa pour voir sa disponibilité, puis visitez-la en vidéo.</p></div>
+    <div class="tools">
+      <button class="chip" data-f="all" aria-pressed="true">Toutes</button>
+      <button class="chip" data-f="dispo" aria-pressed="false">Disponibles</button>
+      <button class="chip" type="button" id="hdTour">Visite vidéo &#9654;</button>
+      <form class="find" id="find"><input id="q" inputmode="numeric" placeholder="N° 01–86" aria-label="Numéro de villa"><button class="btn wh" type="submit">Trouver</button></form>
+    </div>
+  </div></div>
+  <div class="scene" id="scene"><div class="scenein" id="scenein">
+    <svg id="map" viewBox="0 0 1584 672" role="img" aria-label="Vue aérienne de la résidence, villas cliquables"><image href="img/aerien.jpg" width="1584" height="672"/><g id="dots"></g></svg>
+    <div class="tip" id="tip" aria-live="polite"></div>
+  </div></div>
+  <div class="exfoot"><div class="wrap">
+    <div class="legend"><span><i style="background:var(--ok)"></i><b id="nDispo"></b>&nbsp;disponibles</span><span><i style="background:var(--warn)"></i><b id="nRes"></b>&nbsp;réservées</span><span><i style="background:var(--sold)"></i><b id="nVendu"></b>&nbsp;vendues</span></div>
+    <span class="note"><span class="swipe">Glissez l'image pour parcourir la résidence · </span>Vue aérienne illustrative, non contractuelle</span>
+  </div></div>
+</header>
+
+<section class="band"><div class="wrap">
+  <div class="kpis">
+    <div><b>86</b><small>villas résidentielles</small></div>
+    <div><b>175 m²</b><small>de terrain par villa</small></div>
+    <div><b>374 m²</b><small>de surface plancher</small></div>
+    <div><b>4 ch.</b><small>dont 2 suites parentales</small></div>
+  </div>
+  <div class="stage">
+    <div><h2>Toutes les villas</h2><p class="lead">Vert : disponible. Orange : réservée. Gris : vendue. Touchez un numéro pour le retrouver sur la vue aérienne.</p><div class="cells" id="cells"></div></div>
+    <aside class="panel" id="panel"></aside>
+  </div>
+</div></section>
+
+<section class="band sand" id="plans"><div class="wrap">
+  <h2>Une villa, trois niveaux</h2>
+  <p class="lead">Terrain de 175,05 m², 244,26 m² habitables et 129,96 m² de terrasses, cour et piscine, soit 374,22 m² au total.</p>
+  <div class="plans">
+    <div class="planimg"><img id="planImg" src="img/rdc.jpg" alt="Plan meublé du rez-de-chaussée"></div>
+    <div>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-l="0">Rez-de-chaussée</button>
+        <button class="tab" role="tab" aria-selected="false" data-l="1">1er étage</button>
+        <button class="tab" role="tab" aria-selected="false" data-l="2">2e étage</button>
+      </div>
+      <h3 id="lvlTitle"></h3>
+      <p class="lead" id="lvlText"></p>
+      <ul class="rooms" id="rooms"></ul>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>Niveau</th><th class="n">Habitable</th><th class="n">Extérieur</th><th class="n">Total</th></tr></thead>
+        <tbody>
+          <tr><td>Rez-de-chaussée</td><td class="n">87,80 m²</td><td class="n">74,64 m²</td><td class="n">162,44 m²</td></tr>
+          <tr><td>1er étage</td><td class="n">101,80 m²</td><td class="n">2,46 m²</td><td class="n">104,26 m²</td></tr>
+          <tr><td>2e étage</td><td class="n">54,66 m²</td><td class="n">52,86 m²</td><td class="n">107,52 m²</td></tr>
+          <tr class="tot"><td>Total</td><td class="n">244,26 m²</td><td class="n">129,96 m²</td><td class="n">374,22 m²</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="galerie"><div class="wrap">
+  <div class="pickhead"><h2>La résidence</h2><div class="galnav"><button class="btn ln" id="prev" aria-label="Image précédente">←</button><button class="btn ln" id="next" aria-label="Image suivante">→</button></div></div>
+  <div class="gal" id="gal" tabindex="0">
+    <figure><img src="img/coucher.jpg" alt="Villas au coucher du soleil" loading="lazy"><figcaption>La résidence au coucher du soleil</figcaption></figure>
+    <figure><img src="img/r_piscine.jpg" alt="Cour et piscine privée" loading="lazy"><figcaption>Cour d'entrée et piscine privée de 21 m²</figcaption></figure>
+    <figure><img src="img/r_sejour.jpg" alt="Séjour ouvert sur la piscine" loading="lazy"><figcaption>Séjour, salle à manger et cuisine ouverts sur la piscine</figcaption></figure>
+    <figure><img src="img/cuisine.jpg" alt="Cuisine avec îlot" loading="lazy"><figcaption>Cuisine ouverte avec îlot central</figcaption></figure>
+    <figure><img src="img/r_suite.jpg" alt="Suite parentale" loading="lazy"><figcaption>Suite parentale avec balcon</figcaption></figure>
+    <figure><img src="img/r_dressing.jpg" alt="Dressing de la suite" loading="lazy"><figcaption>Dressing de la suite parentale</figcaption></figure>
+    <figure><img src="img/r_chambre.jpg" alt="Chambre à l'étage" loading="lazy"><figcaption>Chambre à l'étage</figcaption></figure>
+    <figure><img src="img/r_hammam.jpg" alt="Hammam" loading="lazy"><figcaption>Hammam privé</figcaption></figure>
+    <figure><img src="img/r_terrasse.jpg" alt="Terrasse sur le toit" loading="lazy"><figcaption>Terrasse accessible de 36 m²</figcaption></figure>
+    <figure><img src="img/rue.jpg" alt="Rue intérieure bordée de villas" loading="lazy"><figcaption>Rues intérieures plantées de palmiers</figcaption></figure>
+    <figure><img src="img/facade.jpg" alt="Façades des villas" loading="lazy"><figcaption>Volumes en pierre claire</figcaption></figure>
+    <figure><img src="img/famille.jpg" alt="Famille à vélo dans la résidence" loading="lazy"><figcaption>Une résidence calme et sécurisée</figcaption></figure>
+  </div>
+  <p class="note" style="margin-top:10px">Images de synthèse non contractuelles.</p>
+  <div class="amen">
+    <div><b>Piscine privée</b>21 m² dans chaque villa</div>
+    <div><b>Terrain de padel</b>Pour les résidents</div>
+    <div><b>Aire de jeux</b>Pour les enfants</div>
+    <div><b>Commerces</b>Zones commerciales</div>
+    <div><b>Sécurité 24/7</b>Résidence gardée</div>
+  </div>
+</div></section>
+
+<section class="band sand" id="emplacement"><div class="wrap loc">
+  <div>
+    <h2>À quelques minutes de l'essentiel</h2>
+    <ul class="dist" style="margin-top:20px">
+      <li><b>1 min</b><span>Rond-point du Village Méditerranéen</span></li>
+      <li><b>5 min</b><span>Université de Belgaïd</span></li>
+      <li><b>12 min</b><span>Montagne des Lions</span></li>
+      <li><b>16 min</b><span>Forêt de Canastel</span></li>
+      <li><b>23 min</b><span>Aéroport international d'Oran</span></li>
+    </ul>
+  </div>
+  <img src="img/rue.jpg" alt="Villas de la résidence Dahlias II" loading="lazy">
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+  <div>
+    <h2>Réserver une visite</h2>
+    <p class="lead">Indiquez la villa qui vous intéresse : le message part sur WhatsApp vers le bureau de vente.</p>
+    <p><b>Bureau de vente :</b> <span style="white-space:nowrap">+213 560 20 81 33</span><br>Belgaïd, Oran · <a href="https://benammar-urbain.com">benammar-urbain.com</a></p>
+  </div>
+  <form id="form">
+    <label for="nom">Nom et prénom<input id="nom" required autocomplete="name"></label>
+    <label for="tel">Téléphone<input id="tel" type="tel" required autocomplete="tel" placeholder="05 xx xx xx xx"></label>
+    <label for="choix">Villa souhaitée<select id="choix"></select></label>
+    <button class="btn or" type="submit">Préparer le message WhatsApp</button>
+    <div id="out"></div>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><img src="img/logo.png" alt="Résidence Dahlias II by Benammar Promotion"></div>
+  <div><h4>LA RÉSIDENCE</h4><a href="#villas">Choisir ma villa</a><a href="#plans">Plans des villas</a><a href="#galerie">Galerie</a><a href="#emplacement">Emplacement</a></div>
+  <div><h4>BUREAU DE VENTE</h4><span style="white-space:nowrap">+213 560 20 81 33</span><br>Belgaïd, Oran<a href="https://benammar-urbain.com">benammar-urbain.com</a><a href="#contact">Réserver une visite</a></div>
+  <div class="legal">© 2026 Promotion Immobilière Benammar. Images de synthèse, vue aérienne et visite vidéo non contractuelles. Disponibilités données à titre indicatif, à confirmer auprès du bureau de vente.</div>
+</div></footer>
+
+<div class="tour" id="tour" role="dialog" aria-modal="true" aria-label="Visite de la villa" hidden>
+  <div class="tscroll" id="tscroll"><div class="tlen"><div class="tstage">
+    <video class="tvid" muted playsinline preload="none" poster="poster.jpg"></video>
+    <video class="tvid" muted playsinline preload="none" style="opacity:0"></video>
+    <video class="tvid" muted playsinline preload="none" style="opacity:0"></video>
+    <div class="tshade"></div>
+    <div class="ttop">
+      <div><small id="tlvtop">Visite de la villa</small><b id="tname"></b></div>
+      <div class="row"><button class="btn gl" type="button" id="tplay">Lecture</button><button class="btn gl" type="button" id="tclose">Fermer</button></div>
+    </div>
+    <div class="thint" id="thint"><i></i>Faites défiler pour avancer dans la villa</div>
+    <article class="tcard" id="tcard"><small id="tcn"></small><h3 id="tct"></h3><p id="tcd"></p><div class="tchips" id="tcc"></div></article>
+    <div class="tend" id="tend">
+      <h3 id="tet"></h3>
+      <p id="tes"></p>
+      <div class="row"><a class="btn or" id="tbook" href="#">Réserver la visite de cette villa</a><button class="btn gl" type="button" id="tplans">Voir les plans</button><button class="btn gl" type="button" id="tother">Choisir une autre villa</button></div>
+      <p class="tnote">Villa type de la résidence. Images de synthèse non contractuelles.</p>
+    </div>
+    <div class="tplan" id="tplan"><small id="tlv"></small><div class="tpimg"><img id="tpi" alt=""><i id="tpd"></i></div></div>
+    <div class="tbar" id="tbar"></div>
+  </div></div></div>
+</div>
+
+<script>
+{
+const WA='213560208133';
+const $=id=>document.getElementById(id);
+const LV=[
+ {t:'Rez-de-chaussée',img:'img/rdc.jpg',x:"Le niveau de vie, ouvert sur la cour et la piscine, avec parking privatif à l'entrée.",r:[['Séjour','12,59 m²'],['Salon','17,94 m²'],['Cuisine','21,17 m²'],['Hall','14,52 m²'],['WC invités','4,10 m²'],['Piscine','21,00 m²'],['Cour',''],['Parking','']]},
+ {t:'1er étage',img:'img/etage1.jpg',x:'Trois chambres, dont la suite parentale avec dressing et salle de bain, et un hammam.',r:[['Chambre 1','12,08 m²'],['Chambre 2','14,61 m²'],['Suite parentale','15,97 m²'],['Dressing suite','8,12 m²'],['Dressing','4,18 m²'],['Hammam','3,68 m²'],['Salle de bain','5,50 m²'],['SDB suite','5,16 m²'],['Hall','9,58 m²'],['Balcon','']]},
+ {t:'2e étage',img:'img/etage2.jpg',x:'La quatrième chambre en suite, la buanderie et une grande terrasse accessible.',r:[['Chambre 4','13,49 m²'],['Dressing','3,91 m²'],['Salle de bain','4,13 m²'],['Buanderie','3,51 m²'],['Séchoir','16,09 m²'],['Terrasse accessible','36,77 m²']]}
+];
+function level(i){
+  const l=LV[i];$('planImg').src=l.img;$('planImg').alt='Plan meublé : '+l.t;
+  $('lvlTitle').textContent=l.t;$('lvlText').textContent=l.x;
+  $('rooms').innerHTML=l.r.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('');
+  for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-selected',String(+t.dataset.l===i));
+}
+for(const t of document.querySelectorAll('.tab'))t.addEventListener('click',()=>level(+t.dataset.l));
+level(0);
+
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const D=19.45,Wd=9,STREET=12,M=8;
+const villas=[];
+for(let c=0;c<6;c++){
+  const rows=(c===0||c===5)?15:14,p=Math.floor(c/2),k=c%2;
+  for(let j=0;j<rows;j++){
+    const id=[15-j,16+j,43-j,44+j,71-j,72+j][c];
+    const x=rnd();
+    villas.push({id,c,j,k,x0:M+p*(2*D+STREET)+k*D,y0:6+j*Wd,status:'dispo',
+      bord:c===0||c===5,pos:(c===0||c===5)?'Rangée de bordure':'Rangée centrale'});
+  }
+}
+villas.sort((a,b)=>a.id-b.id);
+// Disponibilités : mettre ici les numéros des villas vendues et réservées
+const VENDUES=[3,9,15,22,31,44,45,58,67,72,80],RESERVEES=[5,12,27,36,50,63,76,84];
+for(const v of villas)v.status=VENDUES.includes(v.id)?'vendu':RESERVEES.includes(v.id)?'reserve':'dispo';
+const byId=id=>villas[id-1];
+const ST={dispo:'Disponible',reserve:'Réservée',vendu:'Vendue'};
+let sel=byId(47),filt='all';
+// Centre du toit de chaque villa sur la vue aérienne (1584 x 672) : début et fin de chaque rangée
+const ROW=[[75,230,680,493],[300,170,820,395],[380,150,900,370],[580,115,1100,330],[650,100,1180,305],[775,75,1437,235]];
+for(const v of villas){const[x0,y0,x1,y1]=ROW[v.c];const t=v.j/((v.c===0||v.c===5)?14:13);v.x=x0+(x1-x0)*t;v.y=y0+(y1-y0)*t}
+function draw(){
+  $('dots').innerHTML=villas.map(v=>`<g class="v s-${v.status}" data-id="${v.id}"><circle class="ring" cx="${v.x.toFixed(1)}" cy="${v.y.toFixed(1)}" r="9"/><circle class="d" cx="${v.x.toFixed(1)}" cy="${v.y.toFixed(1)}" r="5.5"/></g>`).join('');
+  const c=t=>villas.filter(v=>v.status===t).length;
+  $('nDispo').textContent=c('dispo');$('nRes').textContent=c('reserve');$('nVendu').textContent=c('vendu');
+}
+function tip(){
+  const v=sel,t=$('tip');
+  t.style.left=(v.x/1584*100)+'%';t.style.top=(v.y/672*100)+'%';
+  t.classList.toggle('left',v.x>900);t.classList.toggle('low',v.y<210);
+  t.innerHTML=`<button class="tipcard" type="button" aria-label="Visiter la villa ${String(v.id).padStart(2,'0')}"><div class="n"><small>VILLA</small>${String(v.id).padStart(2,'0')}</div><b>Dahlias II · R+2</b><span>4 ch. · 374 m² · piscine privée</span><em class="s-${v.status}">${ST[v.status].toUpperCase()}${v.status==='vendu'?'':' · PRIX SUR DEMANDE'}</em><span class="go">Visiter la villa &#9654;</span></button>`;
+}
+const nn=id=>String(id).padStart(2,'0');
+const match=v=>filt==='all'||(filt==='dispo'?v.status==='dispo':v.bord);
+function panel(){
+  const v=sel;tip();
+  const msg=`Bonjour, je suis intéressé(e) par la villa ${nn(v.id)} de la Résidence Dahlias II.`;
+  $('panel').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><div><div class="note">Résidence Dahlias II</div><div class="num">Villa ${nn(v.id)}</div></div><span class="badge b-${v.status}">${ST[v.status]}</span></div>
+  <dl><dt>Terrain</dt><dd>175,05 m²</dd><dt>Surface habitable</dt><dd>244,26 m²</dd><dt>Terrasses et extérieurs</dt><dd>129,96 m²</dd><dt>Surface plancher</dt><dd>374,22 m²</dd><dt>Chambres</dt><dd>4 dont 2 suites</dd><dt>Niveaux</dt><dd>R+2, piscine privée</dd><dt>Position</dt><dd>${v.pos}</dd></dl>
+  <div><div class="note">Prix</div><div class="price">${v.status==='vendu'?'Villa vendue':'Sur demande'}</div></div>
+  <div class="actions"><button class="btn or" type="button" id="tourBtn">Visiter la villa en vidéo</button>${v.status==='vendu'?'<button class="btn ln" type="button" id="nextFree">Voir une villa disponible</button>':'<a class="btn ln" href="#contact" id="book">Réserver une visite</a>'}
+  <a class="btn ln" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Écrire sur WhatsApp</a></div>`;
+  $('tourBtn').addEventListener('click',openTour);
+  const b=$('book');if(b)b.addEventListener('click',()=>{$('choix').value=String(v.id)});
+  const nf=$('nextFree');if(nf)nf.addEventListener('click',()=>{const f=villas.find(x=>x.status==='dispo'&&x.id>v.id)||villas.find(x=>x.status==='dispo');if(f)pick(f.id,true)});
+}
+function cells(){
+  $('cells').innerHTML=villas.map(v=>`<button class="cell s-${v.status}" data-id="${v.id}" aria-label="Villa ${nn(v.id)}, ${ST[v.status]}">${nn(v.id)}</button>`).join('');
+}
+function marks(){
+  for(const g of $('dots').querySelectorAll('.v')){const v=byId(+g.dataset.id);g.classList.toggle('sel',v===sel);g.classList.toggle('dim',!match(v))}
+  for(const b of $('cells').querySelectorAll('.cell')){const v=byId(+b.dataset.id);b.classList.toggle('on',v===sel);b.classList.toggle('dim',!match(v))}
+}
+function center(){const sc=$('scene'),w=$('scenein').offsetWidth;if(sc.scrollWidth>sc.clientWidth+4)sc.scrollTo({left:sel.x/1584*w-sc.clientWidth/2,behavior:'smooth'})}
+function pick(id,scroll){const v=byId(id);if(!v)return;if(v!==sel){sel=v;panel();marks()}if(scroll){$('scene').scrollIntoView({block:'center',behavior:'smooth'});center()}}
+draw();cells();panel();marks();setTimeout(center,300);
+$('choix').innerHTML=villas.filter(v=>v.status!=='vendu').map(v=>`<option value="${v.id}">Villa ${nn(v.id)}</option>`).join('')+'<option value="0">Je ne sais pas encore</option>';
+const map=$('map');
+const near=e=>{const r=map.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*1584,y=(e.clientY-r.top)/r.height*672;let best=null,bd=46*46;for(const v of villas){const d=(v.x-x)**2+(v.y-y)**2;if(d<bd){bd=d;best=v}}return best};
+map.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const v=near(e);if(v)pick(v.id)});
+map.addEventListener('click',e=>{const v=near(e);if(!v)return;if(v===sel)openTour();else pick(v.id)});
+$('tip').addEventListener('click',e=>{if(e.target.closest('.tipcard'))openTour()});
+$('cells').addEventListener('click',e=>{const b=e.target.closest('.cell');if(b)pick(+b.dataset.id,true)});
+$('find').addEventListener('submit',e=>{e.preventDefault();const n=parseInt($('q').value,10);if(n>=1&&n<=86){pick(n,true);$('q').value=''}else{$('q').value='';$('q').placeholder='01 à 86'}});
+for(const ch of document.querySelectorAll('.chip[data-f]'))ch.addEventListener('click',()=>{
+  filt=ch.dataset.f;for(const c of document.querySelectorAll('.chip[data-f]'))c.setAttribute('aria-pressed',String(c===ch));
+  if(!match(sel)){const f=villas.find(match);if(f){sel=f;panel()}}
+  marks();
+});
+const CH=[
+ {t:'La résidence',lv:'Extérieur',d:'Des rues intérieures plantées de palmiers, au calme, à une minute du rond-point du Village Méditerranéen.',c:['86 villas','Sécurité 24/7','Padel']},
+ {t:'La villa',lv:'Extérieur',d:'Des volumes en pierre claire sur trois niveaux, garage et entrée privative.',c:['R+2','175 m² de terrain','374 m² plancher']},
+ {t:'Cour et piscine privée',lv:'Rez-de-chaussée',p:'rdc',x:.80,y:.42,d:'Le portail s\'ouvre sur la cour dallée, qui longe la piscine privée jusqu\'aux baies vitrées du séjour.',c:['Piscine 21 m²','Parking privatif','Cour dallée']},
+ {t:'Séjour et salle à manger',lv:'Rez-de-chaussée',p:'rdc',x:.42,y:.26,d:'On entre par la baie vitrée dans un grand espace de vie ouvert sur la piscine : salle à manger, salon et cuisine.',c:['Salon 17,94 m²','Séjour 12,59 m²','Baies vitrées']},
+ {t:'Cuisine ouverte',lv:'Rez-de-chaussée',p:'rdc',x:.11,y:.35,d:'Îlot central en marbre, rangements toute hauteur, ouverte sur le salon.',c:['21,17 m²','Îlot central']},
+ {t:'Chambre',lv:'1er étage',p:'e1',x:.43,y:.32,d:'À l\'étage, une chambre lumineuse avec placards intégrés.',c:['14,61 m²','Placards intégrés']},
+ {t:'Suite parentale',lv:'1er étage',p:'e1',x:.62,y:.69,d:'La suite parentale s\'ouvre sur un balcon, avec dressing et salle de bain privative.',c:['15,97 m²','Balcon','SDB privative']},
+ {t:'Dressing',lv:'1er étage',p:'e1',x:.80,y:.58,d:'Un vrai dressing avec îlot central, attenant à la suite.',c:['8,12 m²','Îlot central']},
+ {t:'Hammam',lv:'1er étage',p:'e1',x:.14,y:.28,d:'Un hammam privé à l\'étage des chambres.',c:['3,68 m²','Marbre']},
+ {t:'Terrasse accessible',lv:'2e étage',p:'e2',x:.66,y:.72,d:'Au dernier étage, une terrasse sous pergola pour recevoir, avec une quatrième chambre en suite.',c:['36,77 m²','Pergola','Chambre 4 en suite']}
+];
+const NCH=CH.length;
+const TS=[0,3.75,7.25,13.96,20.67,24.17,30.37,37.08,43.29,49.5];
+const tourEl=$('tour'),tsc=$('tscroll'),TV=[...document.querySelectorAll('.tvid')],CUT=[0,19,38],SRC=['visite1.mp4','visite2.mp4','visite3.mp4'];let tloaded=false;
+let tdur=57.25,tcur=0,traf=0,tshown=-2,tauto=false,tlast=0;
+function tchap(i){
+  if(i===tshown)return;tshown=i;
+  const card=$('tcard'),end=$('tend');
+  end.classList.toggle('on',i===NCH);
+  const pl=$('tplan'),c0=CH[i];
+  if(c0&&c0.p){$('tpi').src='img/mini_'+c0.p+'.jpg';$('tlv').textContent=c0.lv.toUpperCase();$('tpd').style.left=(c0.x*100)+'%';$('tpd').style.top=(c0.y*100)+'%';pl.classList.add('on')}else pl.classList.remove('on');
+  $('tlvtop').textContent=c0?c0.lv:'Visite de la villa';
+  card.classList.remove('on');
+  if(i<0||i>=NCH)return;
+  setTimeout(()=>{if(tshown!==i)return;const c=CH[i];$('tcn').textContent=String(i+1).padStart(2,'0')+' / '+NCH+' · '+c.lv;$('tct').textContent=c.t;$('tcd').textContent=c.d;$('tcc').innerHTML=c.c.map(x=>`<span>${x}</span>`).join('');card.classList.add('on')},160);
+}
+function tframe(now){
+  const max=tsc.scrollHeight-tsc.clientHeight;
+  if(tauto){tsc.scrollTop+=max*Math.min(0.1,(now-tlast)/1000)/(tdur*1.15);if(tsc.scrollTop>=max-2){tauto=false;$('tplay').textContent='Lecture'}}
+  tlast=now;
+  const p=max>0?Math.min(1,tsc.scrollTop/max):0;
+  const target=Math.min(1,p/0.94)*(tdur-0.05);
+  tcur+=(target-tcur)*0.14;if(Math.abs(target-tcur)<0.002)tcur=target;
+  let ci=0;for(let k=0;k<CUT.length;k++)if(tcur>=CUT[k])ci=k;
+  const cv=TV[ci],lt=tcur-CUT[ci];
+  if(cv.readyState>=1&&Math.abs(cv.currentTime-lt)>0.01){try{cv.currentTime=lt}catch(e){}}
+  if(ci===0||cv.readyState>=2){for(let k=1;k<TV.length;k++)TV[k].style.opacity=k<=ci?1:0}
+  $('tbar').style.width=(p*100)+'%';
+  $('thint').style.opacity=p<0.01&&!tauto?1:0;
+  let seg=0;for(let k=0;k<NCH;k++)if(tcur>=TS[k])seg=k;
+  tchap(p>=0.955?NCH:(p<0.008?-1:seg));
+  traf=requestAnimationFrame(tframe);
+}
+function openTour(){
+  const v=sel;
+  $('tname').textContent='Villa '+nn(v.id);
+  $('tet').textContent='Villa '+nn(v.id)+' · '+ST[v.status];
+  $('tes').textContent=v.status==='vendu'?'Cette villa est vendue. Les autres villas de la résidence ont les mêmes plans.':v.status==='reserve'?'Cette villa est réservée. Contactez le bureau de vente pour les villas disponibles au même plan.':'4 chambres dont 2 suites, 374 m² de plancher, piscine privée. Prix sur demande.';
+  $('tbook').href=`https://wa.me/${WA}?text=${encodeURIComponent('Bonjour, je souhaite visiter la villa '+nn(v.id)+' de la Résidence Dahlias II.')}`;
+  $('tbook').style.display=v.status==='vendu'?'none':'';
+  tourEl.hidden=false;document.body.style.overflow='hidden';
+  if(!tloaded){tloaded=true;TV.forEach((v,k)=>{v.src=SRC[k];v.load()})}
+  tsc.scrollTop=0;tcur=0;tshown=-2;tauto=false;$('tplay').textContent='Lecture';
+  cancelAnimationFrame(traf);traf=requestAnimationFrame(tframe);
+  $('tclose').focus();
+}
+function closeTour(){tourEl.hidden=true;document.body.style.overflow='';cancelAnimationFrame(traf);tauto=false}
+
+$('tclose').addEventListener('click',closeTour);
+for(const id of['navTour','hdTour'])$(id).addEventListener('click',e=>{e.preventDefault();openTour()});
+$('tother').addEventListener('click',()=>{closeTour();$('scene').scrollIntoView({block:'center'})});
+$('tplans').addEventListener('click',()=>{closeTour();$('plans').scrollIntoView()});
+$('tplay').addEventListener('click',()=>{const max=tsc.scrollHeight-tsc.clientHeight;if(!tauto&&tsc.scrollTop>=max-4)tsc.scrollTop=0;tauto=!tauto;$('tplay').textContent=tauto?'Pause':'Lecture'});
+tsc.addEventListener('wheel',()=>{if(tauto){tauto=false;$('tplay').textContent='Lecture'}},{passive:true});
+tsc.addEventListener('touchstart',e=>{if(tauto&&!e.target.closest('button')){tauto=false;$('tplay').textContent='Lecture'}},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tourEl.hidden)closeTour()});
+const gal=$('gal');
+const step=d=>gal.scrollBy({left:d*gal.querySelector('figure').offsetWidth,behavior:'smooth'});
+$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=byId(+$('choix').value);
+  const msg=`Bonjour, je m'appelle ${$('nom').value.trim()} (${$('tel').value.trim()}). Je souhaite visiter ${v?'la villa '+nn(v.id):'une villa'} de la Résidence Dahlias II.`;
+  const out=$('out');out.style.display='block';out.textContent='';
+  const p=document.createElement('p');p.style.margin='0 0 10px';p.textContent=msg;
+  const a=document.createElement('a');a.className='btn or';a.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;a.textContent='Ouvrir WhatsApp';
+  out.append(p,a);
+});
+}
+</script>
+</body>
+</html>
