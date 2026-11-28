@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <title>Résidence Dahlias II</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion : promotion immobilière haut de gamme, chaleureuse et calme
    IDEA la plaquette Dahlias II devenue maquette de bureau de vente : plan de masse réel des 86 villas à survoler
@@ -230,12 +230,21 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);paddin
 @media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}.plans,.loc,.contact{grid-template-columns:minmax(0,1fr)}.amen{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){nav .wrap{flex-wrap:nowrap;gap:10px}nav .btn{min-height:40px;padding:0 14px;font-size:14px}.logo img{height:19px}.logo small{font-size:9px}.aerial .compass{display:none}nav .links{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:0}.rooms{grid-template-columns:minmax(0,1fr)}.hero{min-height:620px}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}svg .v{transition:none}}
+
+.lang{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;min-height:40px;padding:0 14px;font:600 15px Tajawal,Inter,sans-serif;cursor:pointer}
+.lang:hover{border-color:var(--or)}
+html[lang=ar] body{font-family:Tajawal,Inter,system-ui,sans-serif}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:Amiri,Marcellus,serif;letter-spacing:0}
+html[lang=ar] .lang{font-family:Inter,sans-serif}
+html[lang=ar] #scene,html[lang=ar] #cells,html[lang=ar] .logo,html[lang=ar] input[type=tel]{direction:ltr}
+@media(max-width:600px){.lang{min-height:36px;padding:0 10px;font-size:14px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#villas" aria-label="Résidence Dahlias II, accueil"><img src="img/logo-mot.png" alt="Dahlias II"><small>BY BENAMMAR PROMOTION</small></a>
   <div class="links"><a href="#villas">Villas</a><a href="#" id="navTour">Visite vidéo</a><a href="#plans">Plans</a><a href="#galerie">Galerie</a><a href="#emplacement">Emplacement</a><a href="#contact">Contact</a></div>
+  <button class="lang" id="lang" type="button" lang="ar">عربي</button>
   <a class="btn or" href="#contact">Réserver une visite</a>
 </div></nav>
 
@@ -335,6 +344,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);paddin
       <li><b>16 min</b><span>Forêt de Canastel</span></li>
       <li><b>23 min</b><span>Aéroport international d'Oran</span></li>
     </ul>
+    <a class="btn or" id="itin" style="margin-top:22px;display:inline-flex" href="https://www.google.com/maps/dir/?api=1&destination=Belga%C3%AFd%2C%20Oran" target="_blank" rel="noopener">Itinéraire vers la résidence</a>
   </div>
   <img src="img/rue.jpg" alt="Villas de la résidence Dahlias II" loading="lazy">
 </div></section>
@@ -468,7 +478,17 @@ function marks(){
 function center(){const sc=$('scene'),w=$('scenein').offsetWidth;if(sc.scrollWidth>sc.clientWidth+4)sc.scrollTo({left:sel.x/1584*w-sc.clientWidth/2,behavior:'smooth'})}
 function pick(id,scroll){const v=byId(id);if(!v)return;sel=v;tipOpen=true;panel();marks();if(scroll){$('scene').scrollIntoView({block:'center',behavior:'smooth'});center()}}
 draw();cells();panel();marks();setTimeout(center,300);
-$('choix').innerHTML=villas.filter(v=>v.status!=='vendu').map(v=>`<option value="${v.id}">Villa ${nn(v.id)}</option>`).join('')+'<option value="0">Je ne sais pas encore</option>';
+function choix(){const c=$('choix'),cur=c.value;c.innerHTML=villas.filter(v=>v.status!=='vendu').map(v=>`<option value="${v.id}">Villa ${nn(v.id)}</option>`).join('')+'<option value="0">Je ne sais pas encore</option>';if(cur&&c.querySelector('option[value="'+cur+'"]'))c.value=cur}
+choix();
+/* Disponibilités en direct depuis le Google Sheet du bureau de vente */
+const SHEET='https://docs.google.com/spreadsheets/d/17cZffEdQG3Fu_A01MMOlcbTDcimL-6ZdS36WS_gkKmY/gviz/tq?tqx=out:csv&sheet=Villas';
+const STMAP={disponible:'dispo',reservee:'reserve',vendue:'vendu'};
+let lastSheet='';
+function loadSheet(){fetch(SHEET+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(t===lastSheet)return;lastSheet=t;let n=0;
+ for(const line of t.trim().split(/\r?\n/).slice(1)){const [a,b='']=line.split(',').map(x=>x.replace(/"/g,'').trim().toLowerCase());const v=byId(+a);const st=STMAP[b.normalize('NFD').replace(/[\u0300-\u036f]/g,'')];if(v&&st){v.status=st;n++}}
+ if(n){draw();cells();panel();marks();choix()}}).catch(()=>{})}
+loadSheet();setInterval(()=>{if(!document.hidden)loadSheet()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadSheet()});
 const map=$('map');
 const near=e=>{const r=map.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*1584,y=(e.clientY-r.top)/r.height*672;let best=null,bd=46*46;for(const v of villas){const d=(v.x-x)**2+(v.y-y)**2;if(d<bd){bd=d;best=v}}return best};
 let hov=null;
@@ -565,6 +585,36 @@ $('form').addEventListener('submit',e=>{
   const a=document.createElement('a');a.className='btn or';a.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;a.textContent='Ouvrir WhatsApp';
   out.append(p,a);
 });
+}
+
+/* Version arabe : bouton FR / عربي */
+{
+const AR={"Villas": "الفيلات", "Visite vidéo": "زيارة بالفيديو", "Plans": "المخططات", "Galerie": "المعرض", "Emplacement": "الموقع", "Contact": "اتصل بنا", "Réserver une visite": "احجز زيارة", "Résidence Dahlias II": "إقامة داليا 2", "86 villas R+2 avec piscine privée à Belgaïd, Oran. Touchez une villa pour afficher sa fiche et sa disponibilité, puis visitez-la en vidéo.": "86 فيلا من طابقين مع مسبح خاص في بلقايد، وهران. اضغط على فيلا لعرض بطاقتها وتوفرها، ثم زرها بالفيديو.", "Toutes": "الكل", "Disponibles": "المتوفرة", "Visite vidéo ▶": "زيارة بالفيديو ▶", "Trouver": "بحث", "disponibles": "متوفرة", "réservées": "محجوزة", "vendues": "مباعة", "Vue aérienne illustrative, non contractuelle": "صورة جوية توضيحية، غير تعاقدية", "Glissez l'image pour parcourir la résidence ·": "اسحب الصورة لتصفح الإقامة ·", "villas résidentielles": "فيلا سكنية", "de terrain par villa": "أرض لكل فيلا", "de surface plancher": "مساحة مبنية", "4 ch.": "4 غرف", "dont 2 suites parentales": "منها جناحان رئيسيان", "Toutes les villas": "جميع الفيلات", "Vert : disponible. Orange : réservée. Gris : vendue. Touchez un numéro pour le retrouver sur la vue aérienne.": "الأخضر: متوفرة. البرتقالي: محجوزة. الرمادي: مباعة. اضغط على رقم لتجده على الصورة الجوية.", "Disponible": "متوفرة", "Réservée": "محجوزة", "Vendue": "مباعة", "VENDUE": "مباعة", "VILLA": "فيلا", "Terrain": "الأرض", "Surface habitable": "المساحة السكنية", "Terrasses et extérieurs": "الشرفات والمساحات الخارجية", "Surface plancher": "المساحة المبنية", "Chambres": "الغرف", "4 dont 2 suites": "4 منها جناحان", "Niveaux": "الطوابق", "R+2, piscine privée": "طابقان + مسبح خاص", "Position": "الموقع", "Rangée centrale": "صف داخلي", "Rangée de bordure": "صف خارجي", "Prix": "السعر", "Sur demande": "عند الطلب", "Villa vendue": "فيلا مباعة", "Visiter la villa en vidéo": "زيارة الفيلا بالفيديو", "Écrire sur WhatsApp": "راسلنا على واتساب", "Voir une villa disponible": "عرض فيلا متوفرة", "Cette villa est réservée. Contactez le bureau de vente pour les villas disponibles au même plan.": "هذه الفيلا محجوزة. اتصل بمكتب البيع لمعرفة الفيلات المتوفرة بنفس المخطط.", "Dahlias II · R+2": "داليا 2 · طابقان", "4 ch. · 374 m² · piscine privée": "4 غرف · 374 م² · مسبح خاص", "RÉSERVÉE · PRIX SUR DEMANDE": "محجوزة · السعر عند الطلب", "Visiter la villa ▶": "زيارة الفيلا ▶", "Une villa, trois niveaux": "فيلا واحدة، ثلاثة مستويات", "Terrain de 175,05 m², 244,26 m² habitables et 129,96 m² de terrasses, cour et piscine, soit 374,22 m² au total.": "أرض بمساحة 175,05 م²، و244,26 م² سكنية، و129,96 م² من الشرفات والفناء والمسبح، أي 374,22 م² في المجموع.", "Rez-de-chaussée": "الطابق الأرضي", "1er étage": "الطابق الأول", "2e étage": "الطابق الثاني", "Le niveau de vie, ouvert sur la cour et la piscine, avec parking privatif à l'entrée.": "طابق المعيشة، مفتوح على الفناء والمسبح، مع موقف سيارات خاص عند المدخل.", "Trois chambres, dont la suite parentale avec dressing et salle de bain, et un hammam.": "ثلاث غرف، منها الجناح الرئيسي مع غرفة ملابس وحمام، وحمّام تقليدي.", "La quatrième chambre en suite, la buanderie et une grande terrasse accessible.": "الغرفة الرابعة بجناح خاص، وغرفة الغسيل، وسطح كبير قابل للاستعمال.", "Séjour": "غرفة المعيشة", "Salon": "الصالون", "Cuisine": "المطبخ", "Hall": "البهو", "WC invités": "مرحاض الضيوف", "Piscine": "المسبح", "Cour": "الفناء", "Parking": "موقف السيارات", "Chambre 1": "الغرفة 1", "Chambre 2": "الغرفة 2", "Chambre 4": "الغرفة 4", "Suite parentale": "الجناح الرئيسي", "Dressing suite": "غرفة ملابس الجناح", "Dressing": "غرفة الملابس", "Hammam": "الحمّام التقليدي", "Salle de bain": "الحمام", "SDB suite": "حمام الجناح", "Balcon": "الشرفة", "Buanderie": "غرفة الغسيل", "Séchoir": "المجفف", "Terrasse accessible": "السطح", "Niveau": "المستوى", "Habitable": "سكني", "Extérieur": "خارجي", "Total": "المجموع", "La résidence": "الإقامة", "La résidence au coucher du soleil": "الإقامة عند الغروب", "Cour d'entrée et piscine privée de 21 m²": "فناء المدخل ومسبح خاص بمساحة 21 م²", "Séjour, salle à manger et cuisine ouverts sur la piscine": "غرفة المعيشة والطعام والمطبخ مفتوحة على المسبح", "Cuisine ouverte avec îlot central": "مطبخ مفتوح بجزيرة مركزية", "Chambre à l'étage": "غرفة في الطابق", "Suite parentale avec balcon": "جناح رئيسي بشرفة", "Dressing de la suite parentale": "غرفة ملابس الجناح الرئيسي", "Hammam privé": "حمّام تقليدي خاص", "Terrasse accessible de 36 m²": "سطح قابل للاستعمال بمساحة 36 م²", "Rues intérieures plantées de palmiers": "شوارع داخلية مزروعة بالنخيل", "Volumes en pierre claire": "واجهات بالحجر الفاتح", "Une résidence calme et sécurisée": "إقامة هادئة ومؤمّنة", "Images de synthèse non contractuelles.": "صور تركيبية غير تعاقدية.", "Villa type de la résidence. Images de synthèse non contractuelles.": "فيلا نموذجية من الإقامة. صور تركيبية غير تعاقدية.", "Piscine privée": "مسبح خاص", "21 m² dans chaque villa": "21 م² في كل فيلا", "Terrain de padel": "ملعب بادل", "Pour les résidents": "للسكان", "Aire de jeux": "فضاء ألعاب", "Pour les enfants": "للأطفال", "Commerces": "محلات تجارية", "Zones commerciales": "مناطق تجارية", "Sécurité 24/7": "حراسة 24/7", "Résidence gardée": "إقامة محروسة", "À quelques minutes de l'essentiel": "على بعد دقائق من كل ما تحتاجه", "1 min": "1 د", "5 min": "5 د", "12 min": "12 د", "16 min": "16 د", "23 min": "23 د", "Rond-point du Village Méditerranéen": "دوار القرية المتوسطية", "Université de Belgaïd": "جامعة بلقايد", "Montagne des Lions": "جبل الأسود", "Forêt de Canastel": "غابة كاناستيل", "Aéroport international d'Oran": "مطار وهران الدولي", "Itinéraire vers la résidence": "الطريق إلى الإقامة", "Indiquez la villa qui vous intéresse : le message part sur WhatsApp vers le bureau de vente.": "اختر الفيلا التي تهمك: تُرسل الرسالة عبر واتساب إلى مكتب البيع.", "Bureau de vente :": "مكتب البيع:", "Belgaïd, Oran ·": "بلقايد، وهران ·", "Belgaïd, Oran": "بلقايد، وهران", "Nom et prénom": "الاسم واللقب", "Téléphone": "الهاتف", "Villa souhaitée": "الفيلا المطلوبة", "Je ne sais pas encore": "لم أقرر بعد", "Préparer le message WhatsApp": "تحضير رسالة واتساب", "Ouvrir WhatsApp": "فتح واتساب", "LA RÉSIDENCE": "الإقامة", "BUREAU DE VENTE": "مكتب البيع", "Choisir ma villa": "اختر فيلتك", "Plans des villas": "مخططات الفيلات", "© 2026 Promotion Immobilière Benammar. Images de synthèse, vue aérienne et visite vidéo non contractuelles. Disponibilités données à titre indicatif, à confirmer auprès du bureau de vente.": "© 2026 الترقية العقارية بن عمار. الصور التركيبية والصورة الجوية والزيارة بالفيديو غير تعاقدية. التوفر للإشارة فقط، يُؤكد لدى مكتب البيع.", "Visite de la villa": "زيارة الفيلا", "Faites défiler pour avancer dans la villa": "مرّر للتقدم داخل الفيلا", "Fermer": "إغلاق", "Lecture": "تشغيل", "Choisir une autre villa": "اختيار فيلا أخرى", "Réserver la visite de cette villa": "احجز زيارة هذه الفيلا", "Voir les plans": "عرض المخططات", "La villa": "الفيلا", "Cour et piscine privée": "الفناء والمسبح الخاص", "Séjour et salle à manger": "غرفة المعيشة والطعام", "Cuisine ouverte": "مطبخ مفتوح", "Chambre": "غرفة نوم", "Des rues intérieures plantées de palmiers, au calme, à une minute du rond-point du Village Méditerranéen.": "شوارع داخلية هادئة مزروعة بالنخيل، على بعد دقيقة من دوار القرية المتوسطية.", "Des volumes en pierre claire sur trois niveaux, garage et entrée privative.": "واجهات بالحجر الفاتح على ثلاثة مستويات، مع مرآب ومدخل خاص.", "Le portail s'ouvre sur la cour dallée, qui longe la piscine privée jusqu'aux baies vitrées du séjour.": "تفتح البوابة على فناء مبلط يمتد بمحاذاة المسبح الخاص حتى الواجهات الزجاجية لغرفة المعيشة.", "On entre par la baie vitrée dans un grand espace de vie ouvert sur la piscine : salle à manger, salon et cuisine.": "ندخل عبر الواجهة الزجاجية إلى فضاء معيشة واسع مفتوح على المسبح: غرفة الطعام والصالون والمطبخ.", "Îlot central en marbre, rangements toute hauteur, ouverte sur le salon.": "جزيرة مركزية من الرخام، وخزائن بكامل الارتفاع، مفتوح على الصالون.", "À l'étage, une chambre lumineuse avec placards intégrés.": "في الطابق، غرفة مضيئة بخزائن مدمجة.", "La suite parentale s'ouvre sur un balcon, avec dressing et salle de bain privative.": "الجناح الرئيسي مفتوح على شرفة، مع غرفة ملابس وحمام خاص.", "Un vrai dressing avec îlot central, attenant à la suite.": "غرفة ملابس حقيقية بجزيرة مركزية، ملاصقة للجناح.", "Un hammam privé à l'étage des chambres.": "حمّام تقليدي خاص في طابق الغرف.", "Au dernier étage, une terrasse sous pergola pour recevoir, avec une quatrième chambre en suite.": "في الطابق الأخير، سطح تحت عريشة لاستقبال الضيوف، مع غرفة رابعة بجناح خاص.", "86 villas": "86 فيلا", "Padel": "بادل", "R+2": "طابقان", "175 m² de terrain": "175 م² أرض", "374 m² plancher": "374 م² مبنية", "Piscine 21 m²": "مسبح 21 م²", "Parking privatif": "موقف خاص", "Cour dallée": "فناء مبلط", "Salon 17,94 m²": "صالون 17,94 م²", "Séjour 12,59 m²": "معيشة 12,59 م²", "Baies vitrées": "واجهات زجاجية", "Îlot central": "جزيرة مركزية", "Placards intégrés": "خزائن مدمجة", "SDB privative": "حمام خاص", "Marbre": "رخام", "Pergola": "عريشة", "Chambre 4 en suite": "الغرفة 4 بجناح خاص", "Image précédente": "الصورة السابقة", "Image suivante": "الصورة التالية", "Numéro de villa": "رقم الفيلا", "Fermer la fiche": "إغلاق البطاقة", "Vue aérienne de la résidence, villas cliquables": "صورة جوية للإقامة، الفيلات قابلة للنقر", "Résidence Dahlias II, accueil": "إقامة داليا 2، الرئيسية", "N° 01–86": "رقم 01–86", "Cuisine avec îlot": "مطبخ بجزيرة", "Séjour ouvert sur la piscine": "غرفة معيشة مفتوحة على المسبح", "Terrasse sur le toit": "سطح علوي", "Villas au coucher du soleil": "الفيلات عند الغروب", "Villas de la résidence Dahlias II": "فيلات إقامة داليا 2", "Façades des villas": "واجهات الفيلات", "Rue intérieure bordée de villas": "شارع داخلي تحيط به الفيلات", "Famille à vélo dans la résidence": "عائلة على الدراجات داخل الإقامة", "Dressing de la suite": "غرفة ملابس الجناح"};
+const LANG=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q==='ar'||q==='fr'){localStorage.setItem('lang',q);return q}return localStorage.getItem('lang')||'fr'}catch(e){return 'fr'}})();
+const btn=document.getElementById('lang');
+btn.addEventListener('click',()=>{const n=LANG==='ar'?'fr':'ar';try{localStorage.setItem('lang',n)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',n);location.href=u.toString()});
+if(LANG==='ar'){
+ btn.textContent='FR';btn.lang='fr';
+ document.documentElement.lang='ar';document.documentElement.dir='rtl';
+ const ST={Disponible:'متوفرة','Réservée':'محجوزة',Vendue:'مباعة'};
+ const tr=t=>{const k=t.trim();if(!k)return null;if(AR[k])return t.replace(k,AR[k]);let m;
+  if(m=k.match(/^Villa (\d+)$/))return t.replace(k,'فيلا '+m[1]);
+  if(m=k.match(/^Villa (\d+) · (\S+)$/))return t.replace(k,'فيلا '+m[1]+' · '+(ST[m[2]]||m[2]));
+  if(m=k.match(/^Villa (\d+), (\S+)$/))return t.replace(k,'فيلا '+m[1]+'، '+(ST[m[2]]||m[2]));
+  if(m=k.match(/^Villa (\d+)$/))return t.replace(k,'فيلا '+m[1]);
+  if(/^[\d\s,.]+m²$/.test(k))return t.replace(k,'\u2066'+k+'\u2069');
+  if(/m²/.test(t)&&!t.includes('\u2066'))return t.replace(/m²/g,'م²');
+  return null};
+ const ATTR=['placeholder','aria-label','alt','title'];
+ const run=root=>{if(root.nodeType===3){const r=tr(root.nodeValue);if(r!==null&&r!==root.nodeValue)root.nodeValue=r;return}
+  if(root.nodeType!==1||root.closest&&root.closest('script,style'))return;
+  for(const el of [root,...root.querySelectorAll('*')])for(const a of ATTR){const v=el.getAttribute&&el.getAttribute(a);if(v){const r=tr(v);if(r!==null&&r!==v)el.setAttribute(a,r)}}
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const list=[];while(n=w.nextNode())list.push(n);
+  for(const t of list){if(t.parentElement&&t.parentElement.closest('script,style'))continue;const r=tr(t.nodeValue);if(r!==null&&r!==t.nodeValue)t.nodeValue=r}};
+ document.title='إقامة داليا 2 · بن عمار للترقية العقارية';
+ run(document.body);
+ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)run(n)}).observe(document.body,{childList:true,subtree:true});
+}
 }
 </script>
 </body>
